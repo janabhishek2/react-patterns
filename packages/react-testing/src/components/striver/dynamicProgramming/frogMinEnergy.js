@@ -1,8 +1,13 @@
 const heights = [30, 10 , 60, 10, 60, 50];
 
+let minEnergyMap = new Map();
+let called = 0;
+
 const computeMinEnergy = function(heights, i) {
     let n = heights.length;
     if(i >= n-1) return 0;
+
+    if(minEnergyMap.has(n)) return minEnergyMap.get(n);
 
     let currEnergyLevel = heights[i];
 
@@ -13,9 +18,11 @@ const computeMinEnergy = function(heights, i) {
     let totalEnergyBy2Step = Infinity;
     if(i+2 <= n-1) totalEnergyBy2Step = step2Energy + computeMinEnergy(heights, i+2);
     
-    return Math.min(totalEnergyBy1Step, totalEnergyBy2Step);
+    const ans = Math.min(totalEnergyBy1Step, totalEnergyBy2Step);
+    minEnergyMap.set(n, ans);
+    return ans;
 }
 
 
 const ans = computeMinEnergy(heights, 0);
-console.log(ans);
+console.log(ans, called);
