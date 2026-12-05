@@ -18,6 +18,7 @@ import "./index.css";
 // import TeeTotaler from './components/Logger';
 // import PopOver from "./components/ReactTutorial-Frontend-Master/PopOver";
 import Tutorial from "./components/ReactTutorial-Frontend-Master";
+import StaleClosures from "./components/Refs-section/StaleClosures";
 
 // function App() {
 
@@ -50,34 +51,17 @@ import Tutorial from "./components/ReactTutorial-Frontend-Master";
 let score = 10;
 let renders = 0;
 function App() {
-    const [count, setCount] = useState(0);
-    console.log("render");
-    useLayoutEffect(() => {
-    console.log("layout");
-
-    return () => {
-        console.log("layout cleanup");
-    };
-    });
-
-    useEffect(() => {
-    console.log("effect");
-    });
+    
     return (
         <React.StrictMode>
             <div
                 style={{
                     display: "flex",
                     justifyContent: "center",
-                    alignItems: "center",
                     height: "100vh",
                 }}
             >
-                {/* {count}
-                <button onClick={() => setCount((prev) => prev + 1)}>
-                    Click
-                </button> */}
-                <Tutorial />
+              <></>
             </div>
         </React.StrictMode>
     );
